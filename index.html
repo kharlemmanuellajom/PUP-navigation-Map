@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PUP Interactive Vicinity Map</title>
+  <link rel="icon" type="image/png" href="PUPLogo.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="https://www.pup.edu.ph/about/images/PUPLogo.png" alt="PUP Logo" class="brand-logo" />
+
+        <div class="brand-info">
+          <h1>Vicinity Map</h1>
+          <p>Interactive campus directory</p>
+        </div>
+
+        <button 
+          id="sidebarToggleBtn" 
+          class="sidebar-toggle" 
+          type="button" 
+          aria-label="Minimize directory"
+          aria-expanded="true"
+        >
+          ‹
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input 
+          type="search" 
+          id="locationSearch" 
+          class="search-input" 
+          placeholder="Search location..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="directory-info">
+        <span id="locationCounter">0 locations</span>
+      </div>
+
+      <div id="directoryList" class="directory-list"></div>
+    </aside>
+
+    <main class="map-area">
+      <header class="map-header">
+        <div>
+          <p class="label">Sta. Mesa Campus</p>
+          <h2>Interactive Vicinity Map</h2>
+        </div>
+
+        <button id="resetZoomBtn" class="reset-btn" type="button">
+          Reset View
+        </button>
+      </header>
+
+      <section class="map-viewport" id="mapViewport">
+        <div class="map-content" id="mapContent">
+          <img 
+            id="campusImage"
+            alt="PUP Sta. Mesa Vicinity Map" 
+            class="campus-image"
+            draggable="false"
+          />
+
+          <svg
+            id="hotspotLayer"
+            class="hotspot-layer"
+            viewBox="0 0 1488 811"
+            preserveAspectRatio="none"
+            aria-label="Interactive PUP campus map overlay"
+          ></svg>
+        </div>
+      </section>
+
+      <p class="note">
+        Hover to view location details.
+      </p>
+      
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true">
+    <img id="tooltipImage" alt="" />
+
+    <div class="tooltip-body">
+      <h3 id="tooltipTitle"></h3>
+      <p id="tooltipDescription"></p>
+    </div>
+  </div>
+</body>
+</html>
